@@ -3,12 +3,12 @@ using Crawler.Cli;
 
 var rootCommand = new RootCommand("Crawl URLs from a file.")
 {
-    CrawlerOptions.PathOption
+    CrawlerArgument.PathArgument
 };
 
 rootCommand.SetAction(async (parseResult, cancellationToken) =>
 {
-    var fileInfo = parseResult.GetRequiredValue(CrawlerOptions.PathOption);
+    var fileInfo = parseResult.GetRequiredValue(CrawlerArgument.PathArgument);
 
     var path = fileInfo.FullName;
 
