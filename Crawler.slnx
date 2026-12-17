@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Crawler.Cli/Crawler.Cli.csproj" />
+  <Project Path="Crawler.Core/Crawler.Core.csproj" />
+</Solution>
