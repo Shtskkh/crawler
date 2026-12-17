@@ -2,5 +2,6 @@
 
 public enum Strategy
 {
-    Sequential
+    Sequential,
+    WhenAll
 }
