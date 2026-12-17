@@ -11,4 +11,8 @@
         <PackageReference Include="System.CommandLine"/>
     </ItemGroup>
 
+    <ItemGroup>
+        <ProjectReference Include="..\Crawler.Core\Crawler.Core.csproj"/>
+    </ItemGroup>
+
 </Project>
