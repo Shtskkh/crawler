@@ -16,7 +16,7 @@ public sealed class SequentialStrategy(IFetcher fetcher) : IFetchStrategy
             {
                 await fetcher.FetchAsync(url, cancellationToken);
             }
-            catch (HttpRequestException e)
+            catch (HttpRequestException)
             {
                 failed++;
             }

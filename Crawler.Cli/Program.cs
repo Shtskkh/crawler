@@ -6,7 +6,8 @@ using Crawler.Core.Strategies;
 
 var rootCommand = new RootCommand("Crawl URLs from a file.")
 {
-    CrawlerArgument.PathArgument
+    CrawlerArgument.PathArgument,
+    CrawlerArgument.StrategyOption
 };
 
 rootCommand.SetAction(async (parseResult, cancellationToken) =>
@@ -21,8 +22,10 @@ rootCommand.SetAction(async (parseResult, cancellationToken) =>
 
     Console.WriteLine($"Found {urls.Length} URLs.");
 
+    var strategyArg = parseResult.GetRequiredValue(CrawlerArgument.StrategyOption);
+
     using var httpClient = new HttpClient();
-    var strategy = new SequentialStrategy(new Fetcher(httpClient));
+    var strategy = StrategiesContext.FetchStrategies[strategyArg](new Fetcher(httpClient));
 
     var stopWatch = Stopwatch.StartNew();
 
