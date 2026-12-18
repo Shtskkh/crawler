@@ -16,6 +16,11 @@ public static class CrawlerArguments
         Required = true
     };
 
+    public static readonly Option<bool> StatisticOption = new("--stats")
+    {
+        Description = "The option for enable statistics of crawling."
+    };
+
     static CrawlerArguments()
     {
         PathArgument.AcceptExistingOnly();

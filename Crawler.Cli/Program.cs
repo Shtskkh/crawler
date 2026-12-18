@@ -1,12 +1,11 @@
 ﻿using System.CommandLine;
-using System.Diagnostics;
 using Crawler.Cli;
-using Crawler.Core;
 
 var rootCommand = new RootCommand("Crawl URLs from a file.")
 {
     CrawlerArguments.PathArgument,
-    CrawlerArguments.StrategyOption
+    CrawlerArguments.StrategyOption,
+    CrawlerArguments.StatisticOption
 };
 
 rootCommand.SetAction(async (parseResult, cancellationToken) =>
@@ -21,17 +20,12 @@ rootCommand.SetAction(async (parseResult, cancellationToken) =>
     Console.WriteLine($"Found {urls.Length} URLs.");
 
     var strategy = parseResult.GetRequiredValue(CrawlerArguments.StrategyOption);
-    using var httpClient = new HttpClient();
+    var statistic = parseResult.GetValue(CrawlerArguments.StatisticOption);
 
-    var crawler = new WebCrawler(httpClient, strategy);
-
-    var stopWatch = Stopwatch.StartNew();
-
-    await crawler.CrawlAsync(urls, cancellationToken);
-
-    stopWatch.Stop();
-
-    Console.WriteLine($"Done in {stopWatch.Elapsed.TotalSeconds:F1}s");
+    if (!statistic)
+        await CrawlerActions.RunCrawler(urls, strategy, cancellationToken);
+    else
+        await CrawlerActions.RunCrawlerWithStatistics(urls, strategy, cancellationToken);
 
     return 0;
 });
