@@ -11,7 +11,9 @@ public static class CrawlerActions
         using var httpClient = new HttpClient();
         var crawler = new WebCrawler(httpClient, strategy);
 
-        await crawler.CrawlAsync(urls, cancellationToken);
+        var failed = await crawler.CrawlAsync(urls, cancellationToken);
+
+        Console.WriteLine($"Failed: {failed}");
     }
 
     public static async Task RunCrawlerWithStatistics(string[] urls, Strategy strategy,
@@ -22,9 +24,11 @@ public static class CrawlerActions
 
         var stopWatch = Stopwatch.StartNew();
 
-        await crawler.CrawlAsync(urls, cancellationToken);
+        var failed = await crawler.CrawlAsync(urls, cancellationToken);
 
         stopWatch.Stop();
+
+        Console.WriteLine($"Failed: {failed}");
 
         Console.WriteLine($"Done in {stopWatch.Elapsed.TotalSeconds:F1}s");
     }

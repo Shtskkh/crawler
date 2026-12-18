@@ -5,5 +5,5 @@
 /// </summary>
 public interface IFetchStrategy
 {
-    Task RunAsync(IReadOnlyList<string> urls, CancellationToken cancellationToken);
+    Task<int> RunAsync(IReadOnlyList<string> urls, CancellationToken cancellationToken);
 }

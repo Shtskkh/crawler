@@ -4,7 +4,7 @@ namespace Crawler.Core.Strategies;
 
 public sealed class WhenAllStrategy(IFetcher fetcher) : IFetchStrategy
 {
-    public async Task RunAsync(IReadOnlyList<string> urls, CancellationToken cancellationToken)
+    public async Task<int> RunAsync(IReadOnlyList<string> urls, CancellationToken cancellationToken)
     {
         var failed = 0;
 
@@ -22,6 +22,6 @@ public sealed class WhenAllStrategy(IFetcher fetcher) : IFetchStrategy
 
         await Task.WhenAll(tasks);
 
-        Console.WriteLine($"Failed: {failed}");
+        return failed;
     }
 }

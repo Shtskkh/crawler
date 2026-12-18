@@ -14,8 +14,8 @@ public class WebCrawler(HttpClient httpClient, Strategy strategy)
 
     private readonly IFetchStrategy _strategy = FetchStrategies[strategy](new Fetcher(httpClient));
 
-    public async Task CrawlAsync(string[] urls, CancellationToken cancellationToken)
+    public async Task<int> CrawlAsync(string[] urls, CancellationToken cancellationToken)
     {
-        await _strategy.RunAsync(urls, cancellationToken);
+        return await _strategy.RunAsync(urls, cancellationToken);
     }
 }
