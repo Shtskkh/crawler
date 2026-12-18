@@ -1,6 +1,6 @@
 ﻿using Crawler.Core.Interfaces;
 
-namespace Crawler.Core.Strategies;
+namespace Crawler.Core.Strategies.Sequential;
 
 /// <summary>
 /// Стратегия последовательной обработки каждого URL.

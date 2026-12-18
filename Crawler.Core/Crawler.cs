@@ -1,5 +1,7 @@
 ﻿using Crawler.Core.Interfaces;
 using Crawler.Core.Strategies;
+using Crawler.Core.Strategies.Sequential;
+using Crawler.Core.Strategies.WhenAll;
 
 namespace Crawler.Core;
 

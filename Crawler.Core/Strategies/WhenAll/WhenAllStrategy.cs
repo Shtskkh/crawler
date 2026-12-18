@@ -1,6 +1,6 @@
 ﻿using Crawler.Core.Interfaces;
 
-namespace Crawler.Core.Strategies;
+namespace Crawler.Core.Strategies.WhenAll;
 
 public sealed class WhenAllStrategy(IFetcher fetcher) : IFetchStrategy
 {
