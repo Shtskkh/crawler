@@ -4,7 +4,7 @@ namespace Crawler.Core.Strategies;
 
 public sealed class WhenAllStrategy(IFetcher fetcher) : IFetchStrategy
 {
-    public async Task RunAsync(IReadOnlyList<string> urls, int maxConcurrency, CancellationToken cancellationToken)
+    public async Task RunAsync(IReadOnlyList<string> urls, CancellationToken cancellationToken)
     {
         var failed = 0;
 

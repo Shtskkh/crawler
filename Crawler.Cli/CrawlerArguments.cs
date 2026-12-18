@@ -3,7 +3,7 @@ using Crawler.Core.Strategies;
 
 namespace Crawler.Cli;
 
-public static class CrawlerArgument
+public static class CrawlerArguments
 {
     public static readonly Argument<FileInfo> PathArgument = new("path")
     {
@@ -16,7 +16,7 @@ public static class CrawlerArgument
         Required = true
     };
 
-    static CrawlerArgument()
+    static CrawlerArguments()
     {
         PathArgument.AcceptExistingOnly();
     }

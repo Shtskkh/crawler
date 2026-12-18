@@ -7,7 +7,7 @@ namespace Crawler.Core.Strategies;
 /// </summary>
 public sealed class SequentialStrategy(IFetcher fetcher) : IFetchStrategy
 {
-    public async Task RunAsync(IReadOnlyList<string> urls, int maxConcurrency, CancellationToken cancellationToken)
+    public async Task RunAsync(IReadOnlyList<string> urls, CancellationToken cancellationToken)
     {
         var failed = 0;
         foreach (var url in urls)
